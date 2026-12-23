@@ -1,5 +1,12 @@
 # CHANGELOG — past-exam-trainer
 
+## @2026-12-24 — 課綱代碼與單元對照更正
+
+- 28 題（皆三年級）的錯誤代碼改正：m-II-2、m-II-3 → n-II-9；s-II-4、s-II-5 → s-II-3。題庫試算表與 `data/questions.json` 同步，只改 indicators
+- `data/units_map.json` 依知識地圖最新資料更新，只留學習內容（大寫代碼）；9 個單元的「按單元」題目因此改變（例：4下數量規律 9→0、6下柱體體積與表面積 27→12）
+- `scripts/prepare_data.py` 同步只取大寫代碼
+- 未處理：試算表 indicator_unit 欄約 358 題與現行單元不符（網頁沒有使用）
+
 ## @2026-05-27 — 110年六年級題目補完
 
 - 從 `110_六年級_題本.pdf` 以 PyMuPDF 2x 縮放自動裁切，產出 25 道題目圖片

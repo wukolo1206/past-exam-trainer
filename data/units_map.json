@@ -95,8 +95,7 @@
       "semester": 2,
       "unit_number": 1,
       "indicators": [
-        "N-3-9",
-        "n-II-10"
+        "N-3-9"
       ]
     },
     {
@@ -106,8 +105,7 @@
       "unit_number": 2,
       "indicators": [
         "N-3-5",
-        "N-3-7",
-        "n-II-6"
+        "N-3-7"
       ]
     },
     {
@@ -116,9 +114,7 @@
       "semester": 2,
       "unit_number": 3,
       "indicators": [
-        "R-3-1",
-        "R-3-2",
-        "a-II-1"
+        "R-3-2"
       ]
     },
     {
@@ -127,8 +123,7 @@
       "semester": 2,
       "unit_number": 4,
       "indicators": [
-        "N-3-16",
-        "m-II-3"
+        "N-3-16"
       ]
     },
     {
@@ -138,9 +133,7 @@
       "unit_number": 5,
       "indicators": [
         "N-3-10",
-        "N-3-11",
-        "n-II-11",
-        "m-II-2"
+        "N-3-12"
       ]
     },
     {
@@ -149,9 +142,7 @@
       "semester": 2,
       "unit_number": 6,
       "indicators": [
-        "S-3-3",
-        "s-II-4",
-        "s-II-5"
+        "S-3-3"
       ]
     },
     {
@@ -161,8 +152,7 @@
       "unit_number": 7,
       "indicators": [
         "N-3-6",
-        "R-3-1",
-        "a-II-2"
+        "R-3-1"
       ]
     },
     {
@@ -171,9 +161,7 @@
       "semester": 2,
       "unit_number": 8,
       "indicators": [
-        "N-3-17",
-        "m-II-4",
-        "m-II-5"
+        "N-3-17"
       ]
     },
     {
@@ -182,8 +170,7 @@
       "semester": 2,
       "unit_number": 9,
       "indicators": [
-        "D-3-1",
-        "d-II-1"
+        "D-3-1"
       ]
     }
   ],
@@ -241,7 +228,6 @@
       "semester": 1,
       "unit_number": 6,
       "indicators": [
-        "S-4-2",
         "S-4-6",
         "S-4-7"
       ]
@@ -298,7 +284,6 @@
       "semester": 2,
       "unit_number": 2,
       "indicators": [
-        "S-4-2",
         "S-4-5",
         "S-4-8"
       ]
@@ -318,7 +303,6 @@
       "semester": 2,
       "unit_number": 4,
       "indicators": [
-        "R-4-2",
         "R-4-4"
       ]
     },
@@ -369,7 +353,6 @@
       "semester": 2,
       "unit_number": 9,
       "indicators": [
-        "N-4-12",
         "N-4-13"
       ]
     },
@@ -608,7 +591,8 @@
       "indicators": [
         "N-6-9",
         "R-6-2",
-        "R-6-3"
+        "R-6-3",
+        "R-6-4"
       ]
     },
     {
@@ -662,7 +646,6 @@
       "semester": 1,
       "unit_number": 9,
       "indicators": [
-        "N-6-9",
         "S-6-1",
         "S-6-2"
       ]
@@ -673,7 +656,6 @@
       "semester": 2,
       "unit_number": 1,
       "indicators": [
-        "N-6-2",
         "N-6-5",
         "R-6-1"
       ]
@@ -684,7 +666,9 @@
       "semester": 2,
       "unit_number": 2,
       "indicators": [
-        "N-6-7"
+        "N-6-7",
+        "N-6-9",
+        "R-6-4"
       ]
     },
     {
@@ -693,7 +677,6 @@
       "semester": 2,
       "unit_number": 3,
       "indicators": [
-        "S-6-3",
         "S-6-4"
       ]
     },
@@ -713,9 +696,9 @@
       "unit_number": 5,
       "indicators": [
         "N-6-9",
-        "R-6-1",
         "R-6-2",
-        "R-6-3"
+        "R-6-3",
+        "R-6-4"
       ]
     },
     {

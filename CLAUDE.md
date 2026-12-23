@@ -1,11 +1,11 @@
-﻿---
+---
 project: past-exam-trainer
 category: 學科工具集
 status: 維護中
-version: "全年級指標精修完成（702題）2026-05-27"
+version: "課綱代碼與單元對照更正（702題）2026-12-24"
 url: https://wukolo1206.github.io/past-exam-trainer/
-next_action: exam-builder.html 自訂考卷產生器（篩選題目＋列印/Word/PDF 輸出）
-updated: 2026-05-27
+next_action: GAS 後台網址失效（404），需重新部署為網路應用程式並更換各頁 GAS_URL，成績才能儲存
+updated: 2026-12-24
 ---
 
 # CLAUDE.md — past-exam-trainer

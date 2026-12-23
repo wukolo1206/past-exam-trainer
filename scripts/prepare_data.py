@@ -34,7 +34,7 @@ for u in units:
         'title': u.get('title', u['id']),
         'semester': u.get('semester', 0),
         'unit_number': u.get('unit_number', 0),
-        'indicators': [i['code'] for i in u.get('indicators', [])]
+        'indicators': [i['code'] for i in u.get('indicators', []) if i['code'][0].isupper()]  # 小寫學習表現多單元共用，不用來配題
     })
 
 # 每年級依學期、單元號排序
