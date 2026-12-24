@@ -80,7 +80,7 @@ async function loadRecord() {
     let qMap = new Map();
     try {
       const qArr = await qRes.json();
-      qArr.forEach(function(q) { qMap.set(q.year + '_' + q.q_no, q); });
+      qArr.forEach(function(q) { qMap.set(q.year + '_' + q.grade + '_' + q.q_no, q); });
     } catch (e2) { /* questions.json 載入失敗，忽略 */ }
     renderRecord(data, qMap);
   } catch (e) {
@@ -143,22 +143,24 @@ function renderRecord(data, qMap) {
   if (data.wrongQuestions && data.wrongQuestions.length > 0) {
     const optionLabels = ['①', '②', '③', '④'];
     const wrongHTML = data.wrongQuestions.slice(0, 10).map(function(wq) {
-      const key = wq.year + '_' + wq.q_no;
+      const key = wq.year + '_' + wq.grade + '_' + wq.q_no;
       const found = qMap.get(key);
       let stemRow = '';
       if (found) {
-        const ansText = found.options ? found.options[String(found.answer)] : '';
-        const ansLabel = optionLabels[(found.answer || 1) - 1] || '';
+        // 少數題目有兩個正確答案（answer 是陣列）
+        const ansFull = [].concat(found.answer).map(function(a) {
+          return (optionLabels[a - 1] || '') + ' ' + ((found.options || {})[String(a)] || '');
+        }).join(' 或 ');
         stemRow =
           '<div class="mt-2 text-xs text-gray-600 bg-white rounded-lg px-3 py-2 border border-red-100">' +
             '<div class="mb-1"><span class="text-gray-400">題幹：</span>' + esc(found.stem) + '</div>' +
-            '<div><span class="text-gray-400">正確答案：</span><span class="font-bold text-blue-700">' + esc(ansLabel) + ' ' + esc(ansText) + '</span></div>' +
+            '<div><span class="text-gray-400">正確答案：</span><span class="font-bold text-blue-700">' + esc(ansFull) + '</span></div>' +
           '</div>';
       }
       return '<div class="bg-red-50 border border-red-100 rounded-xl px-4 py-2.5 text-sm">' +
         '<div class="flex items-center justify-between">' +
           '<div><span class="font-black text-red-500 text-xs">' + esc(wq.indicator) + '</span>' +
-            ' <span class="text-gray-600">' + esc(wq.year) + '年・第 ' + esc(wq.q_no) + ' 題</span></div>' +
+            ' <span class="text-gray-600">' + esc(wq.year) + '年・' + esc(wq.grade) + '年級・第 ' + esc(wq.q_no) + ' 題</span></div>' +
           '<span class="text-gray-400 text-xs font-bold">答錯 ' + esc(wq.count) + ' 次</span>' +
         '</div>' +
         stemRow +

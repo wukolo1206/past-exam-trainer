@@ -187,7 +187,7 @@ function getMyRecord(className, name) {
   var rows = sheet.getDataRange().getValues();
   var history = [];
   var indMap = {};   // indicator -> {total, correct}
-  var wrongMap = {}; // year_qno -> {year, q_no, indicator, count}
+  var wrongMap = {}; // year_grade_qno -> {year, grade, q_no, indicator, count}（各年級題號會重複，一定要帶年級）
 
   for (var i = 1; i < rows.length; i++) {
     var r = rows[i];
@@ -209,8 +209,8 @@ function getMyRecord(className, name) {
       indMap[indicator].correct += correct;
 
       if (!correct && r[base] && r[base + 1]) {
-        var key = r[base] + '_' + r[base + 1];
-        if (!wrongMap[key]) wrongMap[key] = { year: r[base], q_no: r[base + 1], indicator: indicator, count: 0 };
+        var key = r[base] + '_' + r[3] + '_' + r[base + 1];
+        if (!wrongMap[key]) wrongMap[key] = { year: r[base], grade: r[3], q_no: r[base + 1], indicator: indicator, count: 0 };
         wrongMap[key].count++;
       }
     }
@@ -234,7 +234,7 @@ function getDashboard(className) {
   var sheet = ss.getSheetByName(RECORD_SHEET);
   if (!sheet) return { indicatorHeatmap: [], studentMatrix: [], hardestQuestions: [], domainBreakdown: [], typeBreakdown: [] };
 
-  // Build question lookup: "year_qno" -> {domain, type}
+  // Build question lookup: "year_grade_qno" -> {domain, type}
   var qss = SpreadsheetApp.openById(QUESTION_SHEET_ID);
   var qws = qss.getSheets()[0];
   var qrows = qws.getDataRange().getValues();
@@ -245,10 +245,11 @@ function getDashboard(className) {
   for (var qi = 1; qi < qrows.length; qi++) {
     var qr = qrows[qi];
     var qyear = String(qr[qcol['year']] || '');
+    var qgrade = String(qr[qcol['grade']] || '');
     var qqno  = String(qr[qcol['q_no']] || '');
     var domain = (qcol['assessment_domain'] !== undefined) ? (String(qr[qcol['assessment_domain']] || '') || null) : null;
     var atype  = (qcol['assessment_type']   !== undefined) ? (String(qr[qcol['assessment_type']]   || '') || null) : null;
-    if (qyear && qqno) qLookup[qyear + '_' + qqno] = { domain: domain, type: atype };
+    if (qyear && qqno) qLookup[qyear + '_' + qgrade + '_' + qqno] = { domain: domain, type: atype };
   }
 
   var rows = sheet.getDataRange().getValues();
@@ -256,7 +257,7 @@ function getDashboard(className) {
   var domainMap = {};     // domain -> {total, correct}
   var typeMap = {};       // type -> {total, correct}
   var studentIndMap = {}; // name -> indicator -> {total, correct}
-  var qMap = {};          // year_qno -> {year, q_no, indicator, total, correct}
+  var qMap = {};          // year_grade_qno -> {year, grade, q_no, indicator, total, correct}
 
   for (var i = 1; i < rows.length; i++) {
     var r = rows[i];
@@ -279,11 +280,11 @@ function getDashboard(className) {
       studentIndMap[studentName][indicator].total++;
       studentIndMap[studentName][indicator].correct += correct;
 
-      var key = year + '_' + qno;
-      if (!qMap[key]) qMap[key] = { year: year, q_no: qno, indicator: indicator, total: 0, correct: 0 };
+      var key = year + '_' + r[3] + '_' + qno;
+      if (!qMap[key]) qMap[key] = { year: year, grade: r[3], q_no: qno, indicator: indicator, total: 0, correct: 0 };
       qMap[key].total++; qMap[key].correct += correct;
 
-      var qInfo = qLookup[String(year) + '_' + String(qno)] || {};
+      var qInfo = qLookup[key] || {};
       if (qInfo.domain) {
         if (!domainMap[qInfo.domain]) domainMap[qInfo.domain] = { total: 0, correct: 0 };
         domainMap[qInfo.domain].total++; domainMap[qInfo.domain].correct += correct;
@@ -316,7 +317,7 @@ function getDashboard(className) {
     .sort(function(a, b) { return a.correct / a.total - b.correct / b.total; })
     .slice(0, 10)
     .map(function(q) {
-      return { year: q.year, q_no: q.q_no, indicator: q.indicator,
+      return { year: q.year, grade: q.grade, q_no: q.q_no, indicator: q.indicator,
                rate: q.total ? q.correct / q.total : null, total: q.total };
     });
 

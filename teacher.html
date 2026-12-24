@@ -164,12 +164,13 @@ function renderDashboard(data) {
     hardList.innerHTML = '<p class="text-gray-400 text-sm">資料不足（需各題至少 3 人作答）</p>';
   } else {
     hardList.innerHTML = '<table class="w-full text-sm">' +
-      '<thead><tr class="text-gray-400 text-xs border-b"><th class="text-left pb-2">年份</th><th class="text-left pb-2">題號</th><th class="text-left pb-2">指標</th><th class="text-right pb-2">班級答對率</th></tr></thead>' +
+      '<thead><tr class="text-gray-400 text-xs border-b"><th class="text-left pb-2">年份</th><th class="text-left pb-2">年級</th><th class="text-left pb-2">題號</th><th class="text-left pb-2">指標</th><th class="text-right pb-2">班級答對率</th></tr></thead>' +
       '<tbody>' + data.hardestQuestions.map(q => {
         const pct = q.rate !== null ? Math.round(q.rate * 100) : '-';
         const color = typeof pct === 'number' ? (pct >= 80 ? 'text-green-600' : pct >= 60 ? 'text-amber-500' : 'text-red-500') : 'text-gray-400';
         return '<tr class="border-b border-gray-50">' +
           '<td class="py-1.5">' + escapeHtml(q.year) + ' 年</td>' +
+          '<td class="py-1.5">' + escapeHtml(q.grade) + ' 年級</td>' +
           '<td class="py-1.5">第 ' + escapeHtml(q.q_no) + ' 題</td>' +
           '<td class="py-1.5 font-bold text-xs">' + escapeHtml(q.indicator) + '</td>' +
           '<td class="py-1.5 text-right font-black ' + color + '">' + (typeof pct === 'number' ? pct + '%' : '—') + '&nbsp;<span class="text-gray-300 font-normal">(' + escapeHtml(q.total) + '人)</span></td>' +
