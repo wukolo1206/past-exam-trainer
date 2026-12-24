@@ -4,7 +4,7 @@ category: 學科工具集
 status: 維護中
 version: "課綱代碼與單元對照更正（702題）2026-12-24"
 url: https://wukolo1206.github.io/past-exam-trainer/
-next_action: GAS 後台網址失效（404），需重新部署為網路應用程式並更換各頁 GAS_URL，成績才能儲存
+next_action: 錯題查詢與看板只用「年份＋題號」認題，沒看年級，會顯示別年級的題目，待修；班級選單只有 301～304
 updated: 2026-12-24
 ---
 

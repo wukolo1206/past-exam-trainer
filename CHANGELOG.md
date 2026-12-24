@@ -1,5 +1,10 @@
 # CHANGELOG — past-exam-trainer
 
+## @6（GAS）2026-12-24 — 後台恢復
+
+- `gas/appsscript.json` 補回 `webapp` 設定，以原部署 ID 更新，網址不變
+- 線上實測：作答→成績儲存→個人紀錄→教師看板皆可用（測試紀錄已清除）
+
 ## @2026-12-24 — 課綱代碼與單元對照更正
 
 - 28 題（皆三年級）的錯誤代碼改正：m-II-2、m-II-3 → n-II-9；s-II-4、s-II-5 → s-II-3。題庫試算表與 `data/questions.json` 同步，只改 indicators
